@@ -1,0 +1,41 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: agent
+
+metadata:
+  name: supplier-details-agent
+  description: Fetches live supplier details from SAP S/4HANA Public Cloud by supplier number and returns them in a formatted table
+
+provides:
+  apis:
+    - name: supplier-details-agent
+      kind: a2a
+      ordId: customer.build:apiResource:supplier-details-8f5b2.supplier-details-agent:v1
+
+requires:
+  - name: sap-s4-business-partner-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:supplier-details-8f5b2.sap-s4-business-partner-mcp-server:v1
+
+container:
+  buildPath: .
+  port: 5000
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

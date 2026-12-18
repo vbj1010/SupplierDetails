@@ -1,0 +1,177 @@
+{
+  "servers": {
+    "sap-s4-business-partner": {
+      "mcp_server_name": "sap.s4/API_BUSINESS_PARTNER",
+      "description": "Exposes SAP S/4HANA Business Partner API (A_Supplier entity) as MCP tools for supplier detail lookups",
+      "tools": {
+        "get_metadata_api_business_partner": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption. Returns the metadata in XML format, which can be used to discover available entities and their properties. Call this endpoint every time before you call other tools to ensure understanding of the schema.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "entitySetName": {
+                "type": "string",
+                "description": "Filter metadata to a specific entity set name"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "metadata": "<?xml version=\"1.0\" encoding=\"utf-8\"?><edmx:Edmx Version=\"1.0\"><edmx:DataServices><Schema Namespace=\"API_BUSINESS_PARTNER\"><EntityType Name=\"A_Supplier\"><Key><PropertyRef Name=\"Supplier\"/></Key><Property Name=\"Supplier\" Type=\"Edm.String\" MaxLength=\"10\"/><Property Name=\"AuthorizationGroup\" Type=\"Edm.String\" MaxLength=\"4\"/><Property Name=\"BusinessPartnerFullName\" Type=\"Edm.String\" MaxLength=\"81\"/><Property Name=\"Supplier\" Type=\"Edm.String\" MaxLength=\"10\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+          }
+        },
+        "batch_for_api_business_partner": {
+          "description": "Execute multiple OData operations in a single batch request using the $batch endpoint.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "array",
+                "description": "Array of OData requests to batch"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_a_supplier_for_api_business_partner": {
+          "description": "Retrieve a list of entities from the A_Supplier collection in the api_business_partner service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              },
+              "orderby": {
+                "type": "string",
+                "description": "OData $orderby expression"
+              },
+              "top": {
+                "type": "string",
+                "description": "Maximum number of results to return"
+              },
+              "skip": {
+                "type": "string",
+                "description": "Number of results to skip"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Comma-separated list of navigation properties to expand"
+              },
+              "inlinecount": {
+                "type": "string",
+                "description": "Whether to include inline count of results"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Supplier": "100001",
+                "AuthorizationGroup": "",
+                "BusinessPartnerFullName": "SAP SE",
+                "BusinessPartnerIsBlocked": false,
+                "CreationDate": "/Date(1609459200000)/",
+                "AccountGroup": "0001",
+                "Country": "DE",
+                "Language": "DE",
+                "IsCentrallyBlocked": false,
+                "PaymentTerms": "NT30",
+                "ReconciliationAccount": "160000",
+                "DeletionIndicator": false
+              },
+              {
+                "Supplier": "100002",
+                "AuthorizationGroup": "",
+                "BusinessPartnerFullName": "Example Supplier GmbH",
+                "BusinessPartnerIsBlocked": false,
+                "CreationDate": "/Date(1612137600000)/",
+                "AccountGroup": "0001",
+                "Country": "DE",
+                "Language": "DE",
+                "IsCentrallyBlocked": false,
+                "PaymentTerms": "NT60",
+                "ReconciliationAccount": "160000",
+                "DeletionIndicator": false
+              }
+            ]
+          }
+        },
+        "get_a_supplier_for_api_business_partner": {
+          "description": "Retrieve a single entity by its key from the A_Supplier collection. Provide the Supplier key property value to identify the specific supplier to retrieve.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Supplier": {
+                "type": "string",
+                "description": "Supplier number (key field)"
+              },
+              "select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Comma-separated list of navigation properties to expand"
+              }
+            },
+            "required": ["Supplier"]
+          },
+          "mock_response": {
+            "Supplier": "100001",
+            "AuthorizationGroup": "",
+            "BusinessPartnerFullName": "SAP SE",
+            "BusinessPartnerIsBlocked": false,
+            "CreationDate": "/Date(1609459200000)/",
+            "AccountGroup": "0001",
+            "Country": "DE",
+            "Language": "DE",
+            "IsCentrallyBlocked": false,
+            "PaymentTerms": "NT30",
+            "ReconciliationAccount": "160000",
+            "DeletionIndicator": false,
+            "SupplierName": "SAP SE",
+            "SupplierFullName": "SAP SE",
+            "Industry": "HT",
+            "TradingPartner": "",
+            "FiscalYear": "2024"
+          }
+        },
+        "count_a_supplier_for_api_business_partner": {
+          "description": "Get the total count of entities in the A_Supplier collection. Supports OData $filter to count only entities matching specific criteria.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "count": "42"
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "supplier-details-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 1,
+    "total_tools": 5,
+    "generated_from": ["translation.json"],
+    "generation_date": "2026-12-09"
+  }
+}

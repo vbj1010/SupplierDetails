@@ -1,0 +1,11 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: supplier-details-8f5b2
+  version: "1.0.0"
+  description: AI agent that fetches live supplier details from SAP S/4HANA Public Cloud using the Business Partner API
+
+assets:
+  - ref: ./assets/supplier-details-agent/asset.yaml
+  - ref: ./assets/sap-s4-business-partner-mcp-server/asset.yaml
